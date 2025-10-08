@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lời mời tham dự kỷ niệm 9 năm</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('background.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+    #card, #gallery, #invite, #button-container {
+      position: absolute;
+      text-align: center;
+    }
+    #card img {
+      width: 300px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    #card img:hover {
+      transform: scale(1.05);
+    }
+    #message {
+      position: absolute;
+      top: 65%;
+      width: 100%;
+      color: white;
+      font-size: 22px;
+      font-style: italic;
+    }
+    .fade-img {
+      opacity: 0;
+      position: absolute;
+      width: 90%;
+      max-width: 900px;
+      top: 5%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      transition: opacity 1s;
+    }
+    #invite img {
+      width: 90%;
+      max-width: 800px;
+      border-radius: 12px;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+    #button-container {
+      top: 80%;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+    #button-container a {
+      background: #ffcc33;
+      padding: 15px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      color: black;
+      font-weight: bold;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      transition: background 0.3s;
+    }
+    #button-container a:hover {
+      background: #ffd966;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Thẻ nhớ -->
+  <div id="card">
+    <img src="sdcard.jpg" id="sdcard" alt="Memory Card">
+    <div id="message">Taking a picture of all the people close to us</div>
+  </div>
+
+  <!-- Các ảnh tập thể -->
+  <div id="gallery">
+    <img src="photo1.jpg" class="fade-img" id="img1">
+    <img src="photo2.jpg" class="fade-img" id="img2">
+    <img src="photo3.jpg" class="fade-img" id="img3">
+    <img src="photo4.jpg" class="fade-img" id="img4">
+  </div>
+
+  <!-- Thư mời -->
+  <div id="invite">
+    <img src="invite.jpg" id="inviteImg">
+  </div>
+
+  <!-- Nút Google Form -->
+  <div id="button-container">
+    <a href="https://forms.gle/yourformlink" target="_blank">Xác nhận tham dự</a>
+  </div>
+
+  <script>
+    const sdcard = document.getElementById('sdcard');
+    const message = document.getElementById('message');
+    const photos = [img1, img2, img3, img4];
+    const invite = document.getElementById('inviteImg');
+    const button = document.getElementById('button-container');
+
+    sdcard.addEventListener('click', async () => {
+      sdcard.style.display = 'none';
+      message.style.display = 'none';
+
+      // Hiển thị tuần tự 4 ảnh
+      for (let i = 0; i < photos.length; i++) {
+        photos[i].style.opacity = 1;
+        await new Promise(r => setTimeout(r, 2000));
+        photos[i].style.opacity = 0;
+      }
+
+      // Hiện thư mời
+      invite.style.opacity = 1;
+
+      // Sau 10 giây, hiện nút Google Form
+      setTimeout(() => {
+        button.style.opacity = 1;
+      }, 10000);
+    });
+  </script>
+
+</body>
+</html>
